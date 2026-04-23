@@ -1,0 +1,7 @@
+platform,tok_s_single_lo,tok_s_single_hi,tok_s_batch64_lo,tok_s_batch64_hi,J_per_token_lo,J_per_token_hi,USD_per_Mtok_lo,USD_per_Mtok_hi,context_K_lo,context_K_hi,sw_maturity_0_10
+H100 (BF16),28,35,400,900,21,25,20,40,128,128,10
+B200 (FP8),120,180,1500,3000,6,8,8,18,200,200,9
+Groq LPU (cluster),700,800,700,800,180,240,0.3,0.8,32,32,6
+Cerebras WSE-3,2000,2200,2000,2200,10,12,0.5,1.5,128,128,5
+Etched Sohu (claimed),50000,75000,60000,80000,0.015,0.03,0.05,0.2,128,128,3
+Custom ASIC (projected),300,800,12000,40000,0.3,1.5,0.2,1.5,200,500,4

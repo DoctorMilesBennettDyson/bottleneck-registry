@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Inference Bottleneck Registry</title>
+<meta name="description" content="A versioned, community-editable registry of frontier LLM inference bottlenecks with candidate solutions and adoption blockers.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <p class="kicker">Open coordination layer for frontier AI infrastructure</p>
+    <h1>LLM Inference <span class="accent">Bottleneck Registry</span></h1>
+    <p class="lede">
+      What's blocking 100× cheaper, faster, more abundant AI? A versioned, community-editable list
+      of the real bottlenecks — with known solutions, adoption blockers, and dependency edges.
+      Built so engineers, researchers, and funders can coordinate against the same map.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="#registry">Browse the registry</a>
+      <a class="btn ghost" href="#paper">Read the paper</a>
+      <a class="btn ghost" href="https://github.com/DoctorMilesBennettDyson/bottleneck-registry">Contribute (PRs)</a>
+    </div>
+    <p class="meta">v0.2 · 18 bottlenecks · last updated 2026-04-22 · CC-BY-4.0</p>
+  </div>
+</header>
+
+<section class="manifesto">
+  <div class="container narrow">
+    <h2>The thesis</h2>
+    <p>
+      Public discourse on AI compute oscillates between two errors: <strong>marketing-grade
+      "200× speedup"</strong> claims that collapse under audit, and <strong>nihilistic "we need
+      $10 trillion in fabs"</strong> framings that paralyze coordination. The truth is in
+      between, and it is more actionable than either.
+    </p>
+    <p>
+      Of the eighteen frontier-inference bottlenecks catalogued here:
+    </p>
+    <ul class="big-bullets">
+      <li><strong>~80% are coordination or engineering</strong> problems with known solutions —
+        blocked by software lock-in, vendor incentives, benchmark theater, or missing standards.</li>
+      <li><strong>~13% are algorithmic</strong> — solvable by research labs at laptop scale
+        (latent reasoning, FP4 QAT maturation, MoE routing).</li>
+      <li><strong>~7% require heavy capital</strong> (fab capacity, thermal infrastructure).</li>
+    </ul>
+    <p>
+      The binding constraint on AI abundance is <strong>shared map</strong>, not money or physics.
+      This registry is one attempt at that map.
+    </p>
+  </div>
+</section>
+
+<section id="paper" class="paper-section">
+  <div class="container">
+    <h2>The companion paper</h2>
+    <p class="paper-subtitle">
+      <em>Bottleneck-Driven Projection of Frontier-Class LLM Inference on Dedicated ASICs</em>
+      &nbsp;·&nbsp; v0.2 (2026-04-22)
+    </p>
+    <div class="paper-grid">
+      <div>
+        <h3>What it shows</h3>
+        <ul>
+          <li>Calibrated baselines from public Groq, Cerebras, NVIDIA MLPerf data —
+            <strong>not</strong> vendor marketing scalars.</li>
+          <li>Projection of Claude-class MoE inference on a 2027-feasible ASIC, with explicit
+            sensitivity analysis.</li>
+          <li>"Agent density" as a CEO/policymaker-facing economic metric.</li>
+          <li>Eighteen bottlenecks, taxonomized by type and difficulty.</li>
+          <li>Adversarial critique section anticipating ten objections.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Headline numbers (verifiable ranges)</h3>
+        <table class="kpi">
+          <tr><td>Decode throughput</td><td>10-70× over H100</td></tr>
+          <tr><td>Energy per token</td><td>50-200×</td></tr>
+          <tr><td>Cost per million tokens</td><td>20-100×</td></tr>
+          <tr><td>Agent density per $1M CapEx</td><td>3,000-12,000 streams</td></tr>
+        </table>
+        <p class="small muted">
+          Each range is conditional on model size fit, batch regime, and software maturity.
+          Single-scalar comparisons across these metrics are misleading.
+        </p>
+      </div>
+    </div>
+    <p style="margin-top:1.5rem;">
+      <a class="btn primary" href="paper.pdf">Read paper (PDF)</a>
+      <a class="btn ghost" href="paper.md">Markdown source</a>
+      <a class="btn ghost" href="references.bib">BibTeX (.bib)</a>
+    </p>
+
+    <hr style="margin: 2.5rem 0; border: none; border-top: 1px solid var(--border);">
+
+    <h3 style="margin-top:1rem;">Companion papers in this series</h3>
+    <ul class="big-bullets">
+      <li>
+        <strong>Paper 02 — Bottleneck-Driven Projection of Frontier-Class LLM Inference on Dedicated ASICs</strong>
+        (above). The calibrated case study and source of the registry seed.
+      </li>
+      <li>
+        <strong>Paper 03 — The Compute-Robot-Energy Triad: A Vertical-Integration Blueprint for the Musk Operating System.</strong>
+        Strategic memo on cross-organizational integration of Tesla, SpaceX, xAI, X, Neuralink, Boring, and the new fab venture.
+        Three meta-flywheels, five high-leverage integrations, the energy moat, the orbital-inference question (honest treatment),
+        and a five-year capital-recapitalization sequence.
+        &nbsp;<a href="https://github.com/DoctorMilesBennettDyson/bottleneck-registry/blob/main/papers/paper_03_musk_blueprint/Paper_03_Musk_Integration_Blueprint.pdf">[PDF]</a>
+        &nbsp;<a href="https://github.com/DoctorMilesBennettDyson/bottleneck-registry/blob/main/papers/paper_03_musk_blueprint/Paper_03_Musk_Integration_Blueprint.md">[Markdown]</a>
+      </li>
+      <li>
+        <strong>Paper 04 — The Reasoning-Tax Crisis</strong> (forthcoming).
+        Deep dive on bottleneck B16 — why o1/o3-class reasoning models have re-based the cost economics of inference,
+        and what serving stacks need to do about it.
+      </li>
+    </ul>
+    <div class="figures">
+      <figure>
+        <img src="assets/figures/fig1_radar_inference.png" alt="Radar chart of platform capabilities">
+        <figcaption>Six-axis platform comparison (log scale; H100 = unit). Etched Sohu excluded — vendor-claimed numbers unaudited.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/figures/fig2_cost_per_mtokens.png" alt="Cost per million tokens">
+        <figcaption>Amortized cost per million decoded tokens. Hatched red = vendor claim, unaudited. Dotted = projection.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="registry" class="registry-section">
+  <div class="container">
+    <h2>The registry</h2>
+    <p class="muted">
+      Eighteen open bottlenecks. Filter by type, status, or priority. Click any entry for full detail,
+      known solutions, blockers, and dependencies.
+    </p>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="filters">
+      <label>Type
+        <select id="filter-type"><option value="">all</option></select>
+      </label>
+      <label>Status
+        <select id="filter-status"><option value="">all</option></select>
+      </label>
+      <label>Min priority
+        <select id="filter-priority">
+          <option value="0">all</option>
+          <option value="3">≥ 3</option>
+          <option value="4">≥ 4</option>
+          <option value="5">5 only</option>
+        </select>
+      </label>
+      <label>Search
+        <input id="filter-text" type="search" placeholder="memory, MoE, quant…">
+      </label>
+    </div>
+
+    <table class="registry">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Prio</th>
+          <th>Diff</th>
+          <th>Unlock</th>
+        </tr>
+      </thead>
+      <tbody id="registry-body"></tbody>
+    </table>
+
+    <div id="entry-detail" class="entry-detail hidden"></div>
+  </div>
+</section>
+
+<section class="contribute">
+  <div class="container narrow">
+    <h2>How to contribute</h2>
+    <ol>
+      <li><strong>Pull request</strong> against <code>bottleneck_registry.md</code>. Schema is documented
+        at the top of that file; one Markdown section per entry.</li>
+      <li><strong>Status transitions</strong> (open → partial → resolved) require a citation.</li>
+      <li><strong>Blockers</strong> must be specific. "More research needed" is not a blocker;
+        "FP4 QAT degrades long-tail tasks by ~3% on MMLU" is.</li>
+      <li><strong>Failed-attempt reports</strong> are welcome and tracked with the same rigor as wins.</li>
+    </ol>
+    <p>
+      <a class="btn primary" href="https://github.com/DoctorMilesBennettDyson/bottleneck-registry">View on GitHub</a>
+      <a class="btn ghost" href="bottleneck_registry.md">View the source registry (raw)</a>
+    </p>
+  </div>
+</section>
+
+<section class="support" data-todo="confirm-donation-channels-with-author">
+  <div class="container narrow">
+    <h2>Support this work</h2>
+    <p>
+      This project is run by an independent researcher on a $20/month budget. Donations
+      go directly to compute (LoRA training runs, benchmark replication) and registry maintenance.
+      Every dollar is accounted for in a public ledger.
+    </p>
+    <p class="muted small">
+      <em>Donation channels (GitHub Sponsors, Ko-fi, etc.) pending — to be filled in by author.
+      Placeholder: <code>data-todo="confirm-donation-channels-with-author"</code>.</em>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>
+      <strong>LLM Inference Bottleneck Registry</strong> · v0.2 · 2026-04-22 ·
+      Content CC-BY-4.0 · Tooling MIT
+    </p>
+    <p class="small muted">
+      Maintained by Pablo L. Rainieri. Cite as: <code>Rainieri, P.L. (2026). Bottleneck-Driven Projection of Frontier-Class LLM Inference on Dedicated ASICs. ASIC_LLM_Project, v0.2.</code>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/registry_data.js"></script>
+<script src="assets/registry.js"></script>
+</body>
+</html>
