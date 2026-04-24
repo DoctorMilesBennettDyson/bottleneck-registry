@@ -51,9 +51,10 @@ Strategic memo on cross-organizational integration of Tesla, SpaceX, xAI, X, Neu
 
 Includes an honest treatment of the orbital-inference question under the integrated Musk stack (Starship + Starlink lasers + Megapack + Solar + own fab + Grok ASIC + Optimus orbital servicing): defensible 10-100 MW nicho, not the dominant inference layer. Five-year capital-recapitalization sequence sized to existing free cash flow.
 
-### Paper 04 — The Reasoning-Tax Crisis *(forthcoming)*
+### Paper 04 — The Reasoning-Tax Crisis: How o1-Class Models Re-Based the Economics of LLM Inference
+[`papers/paper_04_reasoning_tax/`](papers/paper_04_reasoning_tax/)
 
-Deep dive on bottleneck B16. o1/o3-class reasoning models have re-based the cost economics of inference; this paper quantifies the new economics and surveys what serving stacks need to do about it.
+Focused deep dive on bottleneck B16 (~6,000 words). Per-query cost on AIME-class problems has risen from ~$0.002 to $0.50-2.00 in 18 months (250-1000× increase) — the binding economic constraint on population-scale agent deployments. Dedicated silicon alone closes only 5-10× of the gap; the remaining order of magnitude requires algorithmic progress across three orthogonal solution families (speculative decoding, latent-space reasoning, adaptive depth) plus two missing coordination primitives (reasoning budget controllers, Reasoning Efficiency benchmark).
 
 ## How to contribute
 

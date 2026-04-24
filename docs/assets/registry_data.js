@@ -35,6 +35,18 @@ window.REGISTRY_ENTRIES = [
       "MoE adds routing overhead and serving complexity"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "10-50x decode throughput on memory-bound workloads",
+    "depends_on": [
+      "B4",
+      "B11"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 90,
     "body_html": "<p>Autoregressive decode streams the active weight set through compute once per token. For dense 70B BF16 this is 140 GB/token; at H100's 3.35 TB/s HBM3 it caps single-stream throughput at ~24 tok/s regardless of FLOPs. Transformer-dedicated silicon with SRAM-dominant dataflow breaks the cap by raising effective bandwidth 10-50×. The physics is solved; the economics of retrofitting the industry to SRAM-first is the binding constraint.</p>"
   },
   {
@@ -67,6 +79,17 @@ window.REGISTRY_ENTRIES = [
       "Frontier closed models locked to standard attention"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "5-10x context length at fixed memory; or 4-8x concurrent streams",
+    "depends_on": [
+      "B11"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 90,
     "body_html": "<p>Per-token KV-cache memory grows linearly with context; compute grows quadratically. At 200K context the cache alone dominates per-request memory, bottlenecking batch and agent-density economics. MLA (DeepSeek-V2/V3) halves cache and is shipping in production; hybrid SSMs promise constant-memory decode but remain unproven at frontier quality. The open question is whether an SSM/attention hybrid can match a pure-attention frontier model at ≥1T parameters.</p>"
   },
   {
@@ -93,6 +116,15 @@ window.REGISTRY_ENTRIES = [
       "Runtime load-balancing across expert-distributed hardware is ops-complex"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "2-3x effective throughput on MoE deployments",
+    "depends_on": [],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 120,
     "body_html": "<p>Mixture-of-Experts routes each token to a subset of experts. Under token-choice routing, heavy-hit experts become serving bottlenecks and light-hit experts waste capacity. Shared-expert + balanced-load designs (DeepSeek-V3) close most of this gap and are reproducible. The blocker is that frontier closed models need to adopt these designs at pre-training; it cannot be retrofitted cheaply.</p>"
   },
   {
@@ -125,6 +157,15 @@ window.REGISTRY_ENTRIES = [
       "Below FP4 (ternary, 1.58-bit) works only for some architectures"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "~2x throughput per bit-halving below FP8 (FP8->FP4->FP2 sequence)",
+    "depends_on": [],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 90,
     "body_html": "<p>FP4 halves memory-bandwidth cost relative to FP8, doubling theoretical throughput in decode. Rotational methods (QuaRot, SpinQuant) bring FP4 within ~1% of BF16 on most benchmarks. The open question is tail-behavior: reasoning chains, rare-token coverage, and adversarial inputs still show systematic regression. Below FP4 (BitNet-style ternary) is attractive but restricts architecture choices.</p>"
   },
   {
@@ -156,6 +197,17 @@ window.REGISTRY_ENTRIES = [
       "Optical I/O cost not yet competitive below hyperscaler volumes"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Enables single-namespace serving of >1T-param models without latency penalty",
+    "depends_on": [
+      "B11"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 120,
     "body_html": "<p>At ≥1 T active parameters a single die cannot hold the working set; tensor/pipeline parallelism requires high-bandwidth, low-latency interconnect. NVIDIA's NVLink stack is shipping but vendor-locked. CXL 3.x offers an open alternative but lags in bandwidth. Co-packaged optics are the likely endgame; the blocker is manufacturing ramp, not physics.</p>"
   },
   {
@@ -188,6 +240,17 @@ window.REGISTRY_ENTRIES = [
       "Latent-space reasoning loses interpretability"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "2-10x cost reduction on reasoning queries (subsumed by B16 in reasoning-model regime)",
+    "depends_on": [
+      "B16"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 60,
     "body_html": "<p>Frontier reasoning models (o1, Claude reasoning modes) spend the majority of wall-clock and dollar cost on private chain-of-thought tokens. Speculative decoding (Medusa, EAGLE) gives 2-3× on common-case decode. Latent reasoning (Coconut) would in principle cut CoT cost by 10× but gives up interpretability. Early-exit (CALM/LayerSkip) is orthogonal. The field has three incompatible directions; none is clearly winning.</p>"
   },
   {
@@ -214,6 +277,15 @@ window.REGISTRY_ENTRIES = [
       "Interactive workloads (chat) cannot batch deeply"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "2-4x goodput improvement at fixed SLA",
+    "depends_on": [],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 120,
     "body_html": "<p>Large batches maximize throughput; small batches minimize latency. Disaggregating prefill (compute-bound, batches well) from decode (memory-bound, batches less) lets each run on appropriate hardware. DistServe shows 2-4× end-to-end gains. Adoption is gated by ops complexity; the primitives are known.</p>"
   },
   {
@@ -246,6 +318,17 @@ window.REGISTRY_ENTRIES = [
       "Kernel library ecosystems (FlashAttention, FasterTransformer) are CUDA-first"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Unlocks competitive entry of non-NVIDIA accelerators; reduces port-time 10-100x",
+    "depends_on": [
+      "B15"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 180,
     "body_html": "<p>Hardware diversity is meaningless without software portability. Every ASIC vendor ships its own compiler, kernel library, and debugging tools; porting a frontier model costs quarters, not weeks. MLIR/OpenXLA are the plausible open baselines but remain incomplete. This is the most important non-physics bottleneck in the list.</p>"
   },
   {
@@ -273,6 +356,15 @@ window.REGISTRY_ENTRIES = [
       "Capital intensity ($20B+ per leading-edge fab)"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Removes the hard ceiling on hyperscaler compute growth post-2027",
+    "depends_on": [],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 180,
     "body_html": "<p>Leading-edge fab capacity is a hard constraint. TSMC's N3 and N2 nodes are pre-booked through 2027 by NVIDIA, Apple, AMD, and Broadcom hyperscaler customers. Startups face multi-year wait times and unfavorable economics. Alternatives (Samsung, Intel 18A) are maturing but trail TSMC by 1-2 years. This is a capital and geopolitical problem, not a research one.</p>"
   },
   {
@@ -304,6 +396,15 @@ window.REGISTRY_ENTRIES = [
       "PUE targets vs. coolant choice"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Enables 2 kW+ per node deployments at standard datacenter PUE",
+    "depends_on": [],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 180,
     "body_html": "<p>2 kW+ per node means air cooling is non-viable. Liquid cooling and immersion are shipping but require datacenter retrofit. For dense AI pods, the constraint shifts from compute to power delivery and heat extraction. This is well-known; the blocker is CapEx amortization.</p>"
   },
   {
@@ -330,6 +431,15 @@ window.REGISTRY_ENTRIES = [
       "If Mamba/RWKV/DeltaNet displaces transformer, hardwired silicon is stranded"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Preserves silicon optionality across architecture transitions (dense->MoE->SSM->?)",
+    "depends_on": [],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 180,
     "body_html": "<p>An ASIC wins efficiency by hardwiring the computation graph. But if the dominant architecture changes (SSMs, diffusion-LM, something new), hardwired silicon becomes dead inventory. Reconfigurable dataflow (Tenstorrent, SambaNova) gives flexibility at area cost. The field has no consensus on what \"transformer-safe until N years\" looks like.</p>"
   },
   {
@@ -361,6 +471,17 @@ window.REGISTRY_ENTRIES = [
       "Needle-in-haystack tasks resist windowing"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Enables 1M+ token context at production cost",
+    "depends_on": [
+      "B2"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 90,
     "body_html": "<p>At 200K+ context, prefill compute and KV memory dominate. Chunked prefill amortizes latency; windowed attention and RAG substitute for full-context. Each trades quality on some task. No single approach wins; serving stacks combine three.</p>"
   },
   {
@@ -387,6 +508,17 @@ window.REGISTRY_ENTRIES = [
       "Per-tenant isolation adds scheduling complexity"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Per-tenant model customization at hyperscaler unit economics",
+    "depends_on": [
+      "B1"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 120,
     "body_html": "<p>Per-user or per-tenant fine-tunes become economically feasible only if thousands can share base-model serving with per-request LoRA loading. S-LoRA and Punica demonstrate this at GPU scale. On SRAM-dominant silicon, adapter residency becomes the binding constraint.</p>"
   },
   {
@@ -418,6 +550,15 @@ window.REGISTRY_ENTRIES = [
       "Submission costs exclude smaller teams"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Restores comparability of vendor claims; reduces market-friction across procurement decisions",
+    "depends_on": [],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 90,
     "body_html": "<p>Public discourse runs on vendor-reported numbers with inconsistent baselines. MLPerf is the closest to rigorous, but submission costs and config space leave room for theater. Independent audits (SemiAnalysis et al.) improve the situation but are selective. A public, community-auditable benchmark layer would cut signal-to-noise substantially.</p>"
   },
   {
@@ -449,6 +590,17 @@ window.REGISTRY_ENTRIES = [
       "Frontier model weights are closed, reducing interchange pressure"
     ],
     "last_reviewed": "2026-04-22",
+    "estimated_unlock_value": "Engineer-time saving 10-100x on training-to-inference porting",
+    "depends_on": [
+      "B8"
+    ],
+    "contributors": [
+      {
+        "name": "Pablo L. Rainieri",
+        "contribution": "author"
+      }
+    ],
+    "review_cadence_days": 180,
     "body_html": "<p>Moving a trained model from training hardware to inference silicon should be automatic. It is not. Each vendor's IR, quantization format, and kernel library is silo'd. GGUF showed that community-driven interchange works for open-weight quantized inference; an equivalent for the full training-to-inference path would unlock vast engineer time.</p>"
   },
   {
@@ -589,4 +741,4 @@ window.REGISTRY_ENTRIES = [
     "body_html": "<p>Under FP8/FP4 with non-deterministic reduction ordering, the same prompt to the same model can produce different outputs across runs — sometimes identical token-stream, sometimes diverging after hundreds of tokens. This silently breaks: (a) regression testing during model development, (b) safety eval reproducibility, (c) forensic incident analysis (\"did the model say X or are we mis-reproducing?\"), and (d) RL training stability when rollouts vary across replicas.</p>\n<p>Solutions exist (deterministic reductions, fixed batch ordering, higher-precision accumulators) at 5-15% throughput cost. Vendors deprioritize them because benchmarks reward throughput, not reproducibility. As model behavior comes under more regulatory and safety scrutiny, the cost-benefit will flip; the registry tracks this bottleneck because it is <strong>systematically under-prioritized despite known solutions</strong> — a textbook coordination failure.</p>"
   }
 ];
-window.REGISTRY_GENERATED_AT = '2026-04-22T21:09:52';
+window.REGISTRY_GENERATED_AT = '2026-04-23T22:37:21';
