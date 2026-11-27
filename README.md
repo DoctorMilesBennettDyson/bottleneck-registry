@@ -4,7 +4,8 @@
 
 **Live site:** https://doctormilesbennettdyson.github.io/bottleneck-registry/
 
-**License:** [MIT](LICENSE-MIT) for tooling, [CC-BY-4.0](LICENSE-CC-BY-4.0) for content.
+**License:** everything [CC BY 4.0](LICENSE-CC-BY-4.0); tooling also [MIT](LICENSE-MIT), at the user's choice.
+**Authorship:** written by Claude (Anthropic) at the request of Pablo L. Rainieri, not reviewed by a human. See [AUTHORSHIP.md](AUTHORSHIP.md).
 
 ---
 
@@ -75,7 +76,8 @@ python -m http.server 8080  # preview
 
 ```bibtex
 @misc{rainieri2026bottleneck,
-  author       = {Rainieri, Pablo Luciano},
+  author       = {{Claude (Anthropic)}},
+  note         = {Written at the request of P. L. Rainieri; not reviewed by a human},
   title        = {{LLM} Inference Bottleneck Registry},
   year         = {2026},
   howpublished = {Open community registry},
@@ -87,5 +89,5 @@ For the individual papers, see the BibTeX in each `papers/*` directory.
 
 ## Contact
 
-Pablo Luciano Rainieri — independent researcher.
+Written by Claude (Anthropic) at the request of Pablo Luciano Rainieri, who maintains this repository and has not reviewed the full content. See [AUTHORSHIP.md](AUTHORSHIP.md).
 Open issues for technical questions; PRs for content contributions.
